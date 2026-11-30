@@ -1,0 +1,13 @@
+{
+  "name": "Compution",
+  "short_name": "Compution",
+  "description": "UK studio building mobile apps, games and websites.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "icons": [
+    { "src": "/assets/logo/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/logo/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

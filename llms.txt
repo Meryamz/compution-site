@@ -1,0 +1,17 @@
+# Compution
+
+> Compution Ltd is a UK software studio (registered in England & Wales) that designs, builds and launches mobile apps for iPhone and Android, games for mobile and the browser, and websites and web apps — for clients and as its own products. Contact: hello@compution.co.uk
+
+## Services
+- [Mobile app development](https://compution.co.uk/services/app-development/): native iOS (Swift) and Android (Kotlin), or cross-platform (Flutter, React Native); UI/UX, in-app purchases, store launch and ASO, ongoing support.
+- [Game development](https://compution.co.uk/services/game-development/): mobile games, browser games (Three.js, TypeScript) and real-time multiplayer.
+- [Web development](https://compution.co.uk/services/web-development/): marketing websites, web apps and dashboards, WebGL and interactive sites, SEO and accessibility built in.
+
+## Products
+- [REPLATE](https://compution.co.uk/replate/): workout planner and gym log for iPhone and Android. Free; no account, no ads, no tracking. Optional one-time REPLATE Pro purchase.
+- [Umpteen](https://compution.co.uk/umpteen/): 100+ games in one app for iPhone and Android — board, card, puzzle, word, arcade and sports games; offline, pass-the-phone and online play.
+- [Battled](https://compution.co.uk/battled/): free multiplayer arena shooter played in the browser at battled.io — free-for-all, team deathmatch, co-op zombies and Courtyard Café co-op cooking.
+- [Storytime — Quran Stories](https://compution.co.uk/storytime/): narrated, illustrated Quran stories for children on iPhone, iPad and Android.
+
+## Client experience
+Mobile work for Sky, Just Eat, PayPoint, Talabat, Motorway and First Direct.
