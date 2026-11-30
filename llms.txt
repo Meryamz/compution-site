@@ -10,7 +10,7 @@
 ## Products
 - [REPLATE](https://compution.co.uk/replate/): workout planner and gym log for iPhone and Android. Free; no account, no ads, no tracking. Optional one-time REPLATE Pro purchase.
 - [Umpteen](https://compution.co.uk/umpteen/): 100+ games in one app for iPhone and Android — board, card, puzzle, word, arcade and sports games; offline, pass-the-phone and online play.
-- [Battled](https://compution.co.uk/battled/): free multiplayer arena shooter played in the browser at battled.io — free-for-all, team deathmatch, co-op zombies and Courtyard Café co-op cooking.
+- [Battled](https://compution.co.uk/battled/): free multiplayer arena shooter played in the browser at battled.io — free-for-all, team deathmatch and conquest across four maps, for up to ten players.
 - [Storytime — Quran Stories](https://compution.co.uk/storytime/): narrated, illustrated Quran stories for children on iPhone, iPad and Android.
 
 ## Client experience

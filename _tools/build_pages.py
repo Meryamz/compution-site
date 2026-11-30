@@ -336,23 +336,39 @@ def build_battled():
         ('Is Battled free to play?', 'Yes. Battled is free to play in your browser at <a href="https://battled.io">battled.io</a>, with no purchase needed.'),
         ('Do I need to download anything?', 'No. Battled runs in your web browser — open battled.io and press Play. There is nothing to install.'),
         ('Do I need an account?', 'No. You play as a guest, straight away.'),
-        ('Can I play Battled on my phone?', 'Yes. Battled works on desktop and on mobile browsers, with on-screen touch controls for moving, aiming, jumping, crouching and firing.'),
-        ('How many players are in a match?', 'Free-for-all and Team Deathmatch support up to ten players, with optional bots. Zombies is four-player co-op, and Courtyard Café is co-op cooking for one to four players.'),
-        ('Can I play with friends?', 'Yes. Start a private match or join one by code, and in Courtyard Café invite friends with a room link.'),
+        ('What game modes does Battled have?', 'Three: Free-for-all, Team Deathmatch and Conquest, where two teams fight over capture points to drain each other\'s tickets. Every mode plays on Kestrel Basin, Ember Yard, Frostline or Sunken Grove.'),
+        ('How many players are in a match?', 'Up to ten players per match, with optional bots to fill the lobby.'),
+        ('Can I play with friends?', 'Yes. Create a private room and share its invite link or code, or use Quick Play and the lobby browser to join a public match.'),
+        ('Can I play Battled on my phone?', 'Yes. Battled works in desktop and mobile browsers, with on-screen touch controls on phones and tablets.'),
+        ('What age is Battled for?', 'Battled has stylised shooting and combat, and is for players aged 16 and over.'),
     ]
     p = dict(path='/battled/', og='/assets/og/battled.jpg', acc='#f5b301',
-             title='Battled — Free Multiplayer Browser Shooter & Co-op Games',
+             title='Battled — Free Multiplayer Browser Shooter | battled.io',
              og_title='Battled — free multiplayer arena combat in your browser',
-             desc='Battled is a free multiplayer arena shooter you play in your browser: free-for-all, team deathmatch, co-op zombies and co-op cooking. No download, no account.')
+             desc='Battled is a free multiplayer shooter you play in your browser: free-for-all, team deathmatch and conquest across four maps, for up to ten players. No download, no account.')
+    shots = [('gameplay', 'A firefight on the hills of Kestrel Basin'), ('drop', 'Every match starts with a parachute drop'),
+             ('airstrike', 'Call in an airstrike over Ember Yard'), ('rockets', 'Fighting through the Ember Yard quarry'),
+             ('zipline', 'Ziplines and river ferries on Sunken Grove'), ('cablecar', 'Ride the cable car across Frostline'),
+             ('operator', 'Pick your operator and loadout')]
     game = {'@type': 'VideoGame', '@id': SITE + '/battled/#game', 'name': 'Battled', 'url': 'https://battled.io',
             'description': p['desc'], 'gamePlatform': ['Web browser', 'Desktop', 'Mobile'], 'applicationCategory': 'Game',
-            'operatingSystem': 'Any (web browser)', 'genre': ['Shooter', 'Arena', 'Co-op'],
-            'playMode': ['MultiPlayer', 'CoOp'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 10},
-            'image': SITE + '/assets/products/battled-key.webp', 'screenshot': [SITE + '/assets/products/battled-fps.webp', SITE + '/assets/products/battled-cafe.webp'],
+            'operatingSystem': 'Any (web browser)', 'genre': ['Shooter', 'Arena', 'Multiplayer'],
+            'playMode': ['MultiPlayer'], 'numberOfPlayers': {'@type': 'QuantitativeValue', 'minValue': 1, 'maxValue': 10},
+            'contentRating': '16+', 'image': SITE + '/assets/products/battled-key.webp',
+            'screenshot': [SITE + f'/assets/products/battled-{n}.webp' for n, _ in shots],
+            'trailer': {'@type': 'VideoObject', 'name': 'Battled gameplay trailer', 'description': 'Gameplay from Battled across Kestrel Basin, Ember Yard, Sunken Grove and Frostline.',
+                        'thumbnailUrl': SITE + '/assets/products/battled-drop.webp', 'contentUrl': SITE + '/assets/products/battled-trailer.mp4',
+                        'uploadDate': '2026-11-30', 'duration': 'PT29S'},
             'publisher': ORG_REF, 'author': ORG_REF, 'sameAs': ['https://battled.io'],
             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'GBP', 'url': 'https://battled.io'}}
     p['ld'] = [webpage_ld(p, game['@id']), game, crumbs_ld(trail), faq_ld(faq)]
     cta = final_cta('Want a multiplayer game built?', 'Battled is our own real-time multiplayer game, built with TypeScript, Three.js and an authoritative game server. We build games for the browser and for mobile.')
+    shots_html = ''.join(f'<figure><img src="/assets/products/battled-{n}.webp" alt="Battled — {e(c)}" width="1600" height="900" loading="lazy"><figcaption>{e(c)}</figcaption></figure>' for n, c in shots)
+    maps = [('valley', 'Kestrel Basin', 'Open hills, riverside villages and a contested summit.'),
+            ('ember-yard', 'Ember Yard', 'A dry terraced quarry, with haul ramps linking the pit and the high rim.'),
+            ('frostline', 'Frostline', 'Two alpine ridges over a deep pass and a meltwater crossing.'),
+            ('sunken-grove', 'Sunken Grove', 'Five forest islands joined by bridges and a ferry over flooded ravines.')]
+    maps_html = ''.join(f'<article class="mode"><img src="/assets/products/map-{i}.webp" alt="{n} map in Battled" width="960" height="540" loading="lazy"><div><h3>{n}</h3><p>{d}</p></div></article>' for i, n, d in maps)
     body = f'''
 <section class="pg-hero">
     <div class="shell pg-grid">
@@ -360,40 +376,47 @@ def build_battled():
             {crumbs_html(trail)}
             <div class="pg-kicker"><span class="p-live"><i></i>Live at battled.io</span></div>
             <h1>Free multiplayer arena combat, <em class="serif">straight in your browser.</em></h1>
-            <p class="pg-lede">Battled is a fast online shooter and co-op playground. Jump into free-for-all or team deathmatch, hold out against zombie waves with friends, or run a café kitchen together — on desktop or phone, with no download and no account.</p>
+            <p class="pg-lede">Battled is a fast online shooter for up to ten players. Parachute in, pick your loadout and fight it out in free-for-all, team deathmatch or conquest across four hand-built maps — on desktop or phone, with no download and no account.</p>
             <div class="pg-cta-row"><a href="https://battled.io" class="btn btn-amber btn-lg" target="_blank" rel="noopener" data-magnet><span class="btn-roll">Play free at battled.io</span>{OUT_ARROW}</a></div>
         </div>
         <div class="pg-media wide"><img src="/assets/products/battled-key.webp" alt="Battled key art: three operators standing on a floating island of battle maps" width="1672" height="941" fetchpriority="high"></div>
     </div>
 </section>
 
+<section class="pg-sec shell" aria-labelledby="trailer-h">
+    <span class="eyebrow">Gameplay</span>
+    <h2 class="h2" id="trailer-h">Drop in. <em class="serif">Take the fight.</em></h2>
+    <div class="pg-video"><video src="/assets/products/battled-trailer.mp4" poster="/assets/products/battled-drop.webp" width="1280" height="720" muted loop playsinline preload="none" data-autoplay aria-label="Battled gameplay trailer"></video></div>
+</section>
+
 <section class="pg-sec shell" aria-labelledby="modes-h">
     <span class="eyebrow">Game modes</span>
-    <h2 class="h2" id="modes-h">Four ways to play. <em class="serif">Drop in.</em></h2>
-    <div class="modes">
-        <article class="mode"><img src="/assets/products/map-valley.webp" alt="Kestrel Basin map in Battled" width="640" height="360" loading="lazy"><div><h3>Free-for-all</h3><p>Every player for themselves on Kestrel Basin, Ember Yard, Frostline or Sunken Grove.</p></div></article>
-        <article class="mode"><img src="/assets/products/map-ember-yard.webp" alt="Ember Yard map in Battled" width="640" height="360" loading="lazy"><div><h3>Team Deathmatch</h3><p>Up to ten players with optional bots. Falling pods drop in one temporary power at a time — grab it before the other team does.</p></div></article>
-        <article class="mode"><img src="/assets/products/map-quarantine-works.webp" alt="Quarantine Works zombies map in Battled" width="640" height="360" loading="lazy"><div><h3>Zombies</h3><p>Four-player co-op at Quarantine Works: survive the waves, use equipment stations, open gates and revive your squad.</p></div></article>
-        <article class="mode"><img src="/assets/products/battled-cafe.webp" alt="Four players cooking together in Battled's Courtyard Café" width="1200" height="800" loading="lazy"><div><h3>Courtyard Café</h3><p>One-to-four player co-op cooking. Harvest, chop, plate up and serve customers at the window before their orders expire — shift after shift.</p></div></article>
+    <h2 class="h2" id="modes-h">Three ways to play. <em class="serif">One more round.</em></h2>
+    <div class="modes modes-3">
+        <article class="mode"><img src="/assets/products/battled-gameplay.webp" alt="Free-for-all firefight on Kestrel Basin" width="1600" height="900" loading="lazy"><div><h3>Free-for-all</h3><p>Every player for themselves. Top the scoreboard before the clock runs out.</p></div></article>
+        <article class="mode"><img src="/assets/products/battled-rockets.webp" alt="Team Deathmatch in the Ember Yard quarry" width="1600" height="900" loading="lazy"><div><h3>Team Deathmatch</h3><p>Two teams, one scoreboard. Stick together, trade fire and out-frag the other side.</p></div></article>
+        <article class="mode"><img src="/assets/products/battled-cablecar.webp" alt="Conquest on Frostline" width="1600" height="900" loading="lazy"><div><h3>Conquest</h3><p>Two teams fight over capture points. Hold more of the map to drain the enemy's tickets to zero.</p></div></article>
     </div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="maps-h">
+    <span class="eyebrow">Maps</span>
+    <h2 class="h2" id="maps-h">Four maps, <em class="serif">every mode.</em></h2>
+    <div class="modes">{maps_html}</div>
 </section>
 
 <section class="pg-sec shell" aria-labelledby="why-h">
     <span class="eyebrow">Why Battled</span>
     <h2 class="h2" id="why-h">Press play. <em class="serif">That's it.</em></h2>
     <div class="feat-grid">
-        <article class="feat"><h3>No download</h3><p>Battled runs in the browser you already have. Share a link and your friends are in the same match seconds later.</p></article>
-        <article class="feat"><h3>No account</h3><p>Play as a guest straight away — no sign-up, no email, no password.</p></article>
-        <article class="feat"><h3>Desktop or phone</h3><p>Keyboard and mouse on desktop; on phones, on-screen controls for moving, firing, jumping, crouching and grenades.</p></article>
-        <article class="feat"><h3>Up to ten players</h3><p>Fill a lobby with friends, or add bots to keep every match busy.</p></article>
-        <article class="feat"><h3>Pick your operator</h3><p>Choose from a growing roster of characters, from the Quartz Miner to the Frost Warden.</p></article>
-        <article class="feat"><h3>Fair by design</h3><p>An authoritative game server runs the rules, so every player sees the same match.</p></article>
+        <article class="feat"><h3>No download, no account</h3><p>Battled runs in the browser you already have, and you play as a guest straight away — no sign-up, no email, no password.</p></article>
+        <article class="feat"><h3>Up to ten players</h3><p>Quick Play into a public match, browse open lobbies, or create a private room and send friends the invite link. Add bots to keep every match busy.</p></article>
+        <article class="feat"><h3>Build your loadout</h3><p>Eleven weapons, from SMGs and shotguns to marksman and sniper rifles, with attachments to tune each one in the gunsmith.</p></article>
+        <article class="feat"><h3>Game-changing perks</h3><p>Call in airstrikes, mortar barrages and attack drones, deploy sentry turrets and mines, or go invisible.</p></article>
+        <article class="feat"><h3>Maps that move</h3><p>Parachute into every match, then ride ziplines, cable cars and river boats to flank the other side.</p></article>
+        <article class="feat"><h3>Desktop or phone</h3><p>Keyboard and mouse on desktop; on-screen touch controls on phones and tablets. A practice range lets you warm up first.</p></article>
     </div>
-    <div class="shots land">
-        <figure><img src="/assets/products/battled-fps.webp" alt="Battled first-person gameplay on Kestrel Basin" width="1600" height="900" loading="lazy"><figcaption>First-person on Kestrel Basin</figcaption></figure>
-        <figure><img src="/assets/products/battled-indoor.webp" alt="Battled third-person free-for-all indoors" width="1200" height="675" loading="lazy"><figcaption>Third-person free-for-all</figcaption></figure>
-        <figure><img src="/assets/products/battled-modes.webp" alt="Battled play menu with game modes and operator selection" width="1200" height="800" loading="lazy"><figcaption>Choose a mode and an operator</figcaption></figure>
-    </div>
+    <div class="shots land">{shots_html}</div>
 </section>
 
 <section class="pg-sec shell" aria-labelledby="faq-h">
@@ -600,7 +623,7 @@ def build_services():
          ('Launch &amp; live updates', 'Store releases, analytics and ongoing content updates after launch.')],
         'Games we\'ve <em class="serif">launched.</em>',
         [('Umpteen', '/umpteen/', icon('/assets/products/umpteen-icon.png'), '100+ games in one app — board, card, puzzle, word and arcade — with offline, pass-the-phone and online play.'),
-         ('Battled', '/battled/', B_ICON, 'Free multiplayer arena shooter in the browser, with co-op zombies and co-op cooking.'),
+         ('Battled', '/battled/', B_ICON, 'Free multiplayer shooter in the browser: free-for-all, team deathmatch and conquest for up to ten players.'),
          ('Your game', '/#contact', PLUS_ICON, 'Have a game idea? Tell us about it.')],
         'We also bring big-company mobile experience from work with brands including:',
         ['Flutter', 'Three.js', 'TypeScript', 'WebGL', 'Unity', 'Colyseus', 'Firebase', 'Multiplayer', 'Shaders'],

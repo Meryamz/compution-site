@@ -20,6 +20,19 @@
 
     initForm();
     initDrawer();
+    initVideos();
+
+    // Muted gameplay loops: load and play only while on screen. With reduced
+    // motion they never autoplay; the viewer gets controls instead.
+    function initVideos() {
+        $$('video[data-autoplay]').forEach(function (v) {
+            if (reduce || !('IntersectionObserver' in window)) { v.controls = true; return; }
+            new IntersectionObserver(function (es) {
+                if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+                else v.pause();
+            }, { threshold: .25 }).observe(v);
+        });
+    }
 
     var hasGsap = window.gsap && window.ScrollTrigger;
     if (!hasGsap) { hideLoader(); return; }

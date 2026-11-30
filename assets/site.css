@@ -284,7 +284,7 @@ html.lenis,html.lenis body{height:auto}
 .bt-bar i{width:11px;height:11px;border-radius:50%;background:#2a3550}
 .bt-bar i:first-child{background:#f87171}.bt-bar i:nth-child(2){background:#fbbf24}.bt-bar i:nth-child(3){background:#4ade80}
 .bt-bar span{margin:0 auto;transform:translateX(-24px);font:500 12.5px/1 var(--f-mono);color:#93a0b8;background:#0b1220;padding:7px 40px;border-radius:8px}
-.bt-browser img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.bt-browser img,.bt-browser video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .bt-facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(50px,7vw,90px);border-top:1px solid rgba(245,241,230,.14)}
 .bt-facts>div{padding:26px 20px 0 0;display:grid;gap:8px}
 .bt-facts>div+div{padding-left:20px;border-left:1px solid rgba(245,241,230,.14)}
@@ -292,7 +292,7 @@ html.lenis,html.lenis body{height:auto}
 .bt-facts span{font-size:14px;color:#a8b1c4}
 .bt-h3{font:600 clamp(38px,5.5vw,80px)/1 var(--f-display);letter-spacing:-.045em;margin:clamp(80px,10vw,140px) 0 clamp(30px,4vw,50px)}
 .bt-h3 .serif{color:var(--amber)}
-.bt-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bt-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .bt-mode{position:relative;border-radius:20px;overflow:hidden;background:#0f1729;border:1px solid rgba(255,255,255,.08);transition:transform .6s var(--ease),border-color .4s}
 .bt-mode:hover{transform:translateY(-8px);border-color:rgba(245,179,1,.6)}
 .bt-img{aspect-ratio:16/10;overflow:hidden}
@@ -307,7 +307,7 @@ html.lenis,html.lenis body{height:auto}
 .bt-roster-track img{width:clamp(150px,15vw,220px);aspect-ratio:512/640;object-fit:cover;border-radius:20px;background:#293a46;transition:transform .6s var(--ease)}
 .bt-roster-track img:nth-child(odd){transform:translateY(24px)}
 .bt-roster-cap{margin-top:40px;color:#a8b1c4;font-size:15px}
-@media (max-width:980px){.bt-modes{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.bt-modes{grid-template-columns:1fr}}
 @media (max-width:860px){.bt-facts{grid-template-columns:1fr 1fr}.bt-facts>div:nth-child(3){padding-left:0;border-left:0}.bt-facts>div{padding-bottom:24px}}
 @media (max-width:560px){.bt-modes{grid-template-columns:1fr}.bt-bar span{padding:7px 18px}}
 
