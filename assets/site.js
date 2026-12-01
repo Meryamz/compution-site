@@ -278,7 +278,7 @@
             gsap.set('#btOver', { autoAlpha: 0, y: 40 });
             var letters = $$('#btWord span');
             var tl = gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=170%', pin: true, scrub: .8, anticipatePin: 1 } });
-            tl.to('#btFrame', { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+            tl.fromTo('#btFrame', { clipPath: startClip }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.inOut', duration: 1, immediateRender: true }, 0)
               .to('#btKey', { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
               .to(letters, { yPercent: function (i) { return (i % 2 ? 1 : -1) * 140; }, rotate: function (i) { return (i - 3) * 9; }, autoAlpha: 0, ease: 'power2.in', duration: .7, stagger: .03 }, .3)
               .to('.bt-shade', { autoAlpha: 1, duration: .5 }, .7)
