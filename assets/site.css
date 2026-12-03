@@ -81,8 +81,18 @@ html.lenis,html.lenis body{height:auto}
 .loader.is-done{display:none}
 
 /* ---------- overlays ---------- */
-.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+/* ---------- scroll companion rail ---------- */
+.rail{position:fixed;right:clamp(14px,1.8vw,28px);top:22vh;height:56vh;width:30px;z-index:80;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}
+.rail.is-on{opacity:1}
+.rail-track{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:rgba(140,146,165,.28);border-radius:1px;overflow:hidden}
+.rail-fill{position:absolute;inset:0;background:linear-gradient(#34d399,#3b82f6 50%,#8b5cf6);transform-origin:50% 0;transform:scaleY(0)}
+.rail-mark{position:absolute;left:0;top:0;width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;background:rgba(9,11,18,.82);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 24px -8px rgba(0,0,0,.6),0 0 0 4px rgba(52,211,153,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);will-change:transform}
+.rail-mark svg{width:15px;height:15px}
+.rail-mark em{position:absolute;right:40px;top:50%;transform:translateY(-50%);font:500 10.5px/1 var(--f-mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:#e5e7eb;padding:6px 10px;border-radius:999px;background:rgba(9,11,18,.82);border:1px solid rgba(255,255,255,.1);transition:opacity .35s}
+.rail-mark em.is-swap{opacity:0}
+@media (max-width:900px),(pointer:coarse){.rail{display:none}}
 .progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:120;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
 
 .cursor{display:none}
@@ -167,7 +177,7 @@ html.lenis,html.lenis body{height:auto}
 .vmarquee{overflow:hidden;padding-block:clamp(26px,4vw,48px);border-block:1px solid var(--line)}
 .vm-track{display:flex;align-items:center;gap:clamp(24px,3vw,48px);width:max-content;font:600 clamp(54px,9vw,140px)/1 var(--f-display);letter-spacing:-.05em;white-space:nowrap;will-change:transform}
 .vm-track .o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
-.vm-track b{font-size:.5em;color:var(--mint);display:inline-block;animation:spin 8s linear infinite}
+.vm-track b{font-size:.5em;color:var(--mint);display:inline-block;animation:spin 24s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- statement ---------- */
@@ -250,7 +260,7 @@ html.lenis,html.lenis body{height:auto}
 .um-card{position:absolute;left:0;top:0;margin:0;width:clamp(170px,19vw,280px);aspect-ratio:600/1300;border-radius:clamp(18px,2vw,30px);overflow:hidden;transform:translate(-50%,-50%);box-shadow:0 40px 80px -30px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.95);background:#fff;will-change:transform;transition:box-shadow .4s}
 .um-card img{width:100%;height:100%;object-fit:cover}
 .um-ticker{overflow:hidden;margin-top:clamp(20px,4vw,50px);padding-block:18px;background:#0b0c10;transform:rotate(-2deg) scale(1.04);border-block:3px solid #fde047}
-.um-tick-track{display:flex;gap:44px;width:max-content;font:800 clamp(26px,3.4vw,46px)/1 "Baloo 2",var(--f-display);text-transform:uppercase;animation:tick 40s linear infinite}
+.um-tick-track{display:flex;gap:44px;width:max-content;font:800 clamp(26px,3.4vw,46px)/1 "Baloo 2",var(--f-display);text-transform:uppercase;animation:tick 64s linear infinite}
 .um-tick-track span{display:flex;align-items:center;gap:44px}
 .um-tick-track span::after{content:"●";font-size:.4em;color:#fde047}
 .um-tick-track span:nth-child(3n+1){color:#fde047}
@@ -406,7 +416,7 @@ html.lenis,html.lenis body{height:auto}
 /* ---------- contact ---------- */
 .contact{padding-bottom:clamp(90px,12vw,160px)}
 .cta-marquee{overflow:hidden;padding-block:clamp(30px,5vw,60px);border-block:1px solid var(--line);margin-bottom:clamp(80px,10vw,130px)}
-.cta-track{display:flex;align-items:center;gap:40px;width:max-content;font:600 clamp(56px,9vw,150px)/1 var(--f-display);letter-spacing:-.055em;white-space:nowrap;animation:tick 30s linear infinite}
+.cta-track{display:flex;align-items:center;gap:40px;width:max-content;font:600 clamp(56px,9vw,150px)/1 var(--f-display);letter-spacing:-.055em;white-space:nowrap;animation:tick 56s linear infinite}
 .cta-track .o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5)}
 .cta-track b{font-weight:400;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .contact-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}

@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..900;1,400..900&family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Baloo+2:wght@700;800&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -58,6 +58,13 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
+<div class="rail" id="rail" aria-hidden="true">
+    <span class="rail-track"><i class="rail-fill" id="railFill"></i></span>
+    <span class="rail-mark" id="railMark">
+        <svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="rlG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset=".52" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M47 13.5H26L13.5 26v12L26 50.5h21" stroke="url(#rlG)" stroke-width="9" stroke-linejoin="miter"/><circle cx="47" cy="13.5" r="4.5" fill="#34d399"/><circle cx="47" cy="50.5" r="4.5" fill="#8b5cf6"/></svg>
+        <em id="railLabel">Intro</em>
+    </span>
+</div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
@@ -117,10 +124,7 @@
         </p>
 
         <div class="hero-foot">
-            <p class="hero-sub" data-fade>
-                A UK studio designing and shipping mobile apps, games and websites —
-                for household-name brands, and for ourselves.
-            </p>
+            <p class="hero-sub" data-fade>Mobile apps, games and websites — for household-name brands, and for ourselves.</p>
             <div class="hero-cta" data-fade>
                 <a href="#contact" class="btn btn-grad btn-lg" data-magnet>
                     <span class="btn-roll" data-text="Start a project">Start a project</span>
@@ -177,9 +181,8 @@
 <section class="sec shell statement-sec" id="studio">
     <span class="eyebrow">The studio</span>
     <p class="statement" id="statement">
-        We're a small UK studio with big-company experience. We've shipped apps used by
-        millions for Sky, Just Eat and PayPoint — and we build products of our own that
-        people actually keep on their home screen.
+        A small UK studio with big-company experience. Apps used by millions for Sky,
+        Just Eat and PayPoint — and products of our own people keep.
     </p>
     <div class="stats">
         <div class="stat"><span class="stat-n"><span data-count="3">3</span></span><span class="stat-l">Products live right now</span></div>
@@ -198,10 +201,7 @@
             <span class="mega-line"><em class="serif">Live.</em></span>
             <span class="mega-line">Yours to try.</span>
         </h2>
-        <p class="lead">
-            The best proof we can build yours is what we've built for ourselves. Designed,
-            engineered and launched in-house — and in people's hands today.
-        </p>
+        <p class="lead">The best proof we can build yours: everything here was made in-house.</p>
     </div>
 </section>
 
@@ -237,25 +237,25 @@
                 <article class="rp-step" data-step="0">
                     <span class="rp-n">01</span>
                     <h3>Your week, on one card.</h3>
-                    <p>Monday to Sunday, at a glance. Build workouts from the exercise library or add your own, give each one a day — and today is always one press from training.</p>
+                    <p>Plan the week, give each workout a day — today is always one tap away.</p>
                     <img width="600" height="1298" class="rp-inline" src="/assets/products/replate-4.webp" alt="REPLATE home screen showing the week and today's Pull workout" loading="lazy">
                 </article>
                 <article class="rp-step" data-step="1">
                     <span class="rp-n">02</span>
                     <h3>Built for the gym floor.</h3>
-                    <p>One press per set, always under your thumb — even while the rest timer runs. Every set keeps what you were asked for beside what you actually did.</p>
+                    <p>One tap per set, right under your thumb — even mid rest timer.</p>
                     <img width="600" height="1298" class="rp-inline" src="/assets/products/replate-5.webp" alt="REPLATE session screen logging sets of barbell bench press" loading="lazy">
                 </article>
                 <article class="rp-step" data-step="2">
                     <span class="rp-n">03</span>
                     <h3>Progress you earned.</h3>
-                    <p>Volume, bodyweight and muscle balance — every chart, streak and record built from what you actually logged. Nothing seeded, nothing faked.</p>
+                    <p>Volume, bodyweight and muscle balance — built only from what you logged.</p>
                     <img width="600" height="1298" class="rp-inline" src="/assets/products/replate-1.webp" alt="REPLATE progress screen with volume chart and muscle balance" loading="lazy">
                 </article>
                 <article class="rp-step" data-step="3">
                     <span class="rp-n">04</span>
                     <h3>Pay once. Keep it.</h3>
-                    <p>Free to download. REPLATE Pro unlocks every chart and tool with a single purchase — no subscription, ever.</p>
+                    <p>Free to download. Pro is a single purchase — no subscription.</p>
                     <img width="600" height="1298" class="rp-inline" src="/assets/products/replate-3.webp" alt="REPLATE Pro one-time purchase screen" loading="lazy">
                     <div class="stores">
                         <a class="store" href="https://apps.apple.com/gb/app/replate/id6813649865" target="_blank" rel="noopener" data-magnet data-cursor="Open">
@@ -286,7 +286,7 @@
             <span class="um-word" data-bounce>Umpteen</span>
             <span class="um-big"><span class="um-count" data-count="100">100</span>+ games.<br>One app.</span>
         </h2>
-        <p class="p-lede">Board games, card games, arcade and puzzles — offline, pass-the-phone, or online with friends. The app you open for thirty seconds and close half an hour later.</p>
+        <p class="p-lede">Board, card, arcade and puzzle games — offline, pass-the-phone or online with friends.</p>
     </div>
 
     <div class="um-deck-wrap">
@@ -372,15 +372,15 @@
         <div class="bt-modes">
             <a class="bt-mode" href="https://battled.io" target="_blank" rel="noopener" data-cursor="Play">
                 <div class="bt-img"><img width="1600" height="900" src="/assets/products/battled-gameplay.webp" alt="" loading="lazy"></div>
-                <div class="bt-mtxt"><span>01</span><h4>Free-for-all</h4><p>Every player for themselves. Top the scoreboard before the clock runs out.</p></div>
+                <div class="bt-mtxt"><span>01</span><h4>Free-for-all</h4><p>Every player for themselves. Top the board.</p></div>
             </a>
             <a class="bt-mode" href="https://battled.io" target="_blank" rel="noopener" data-cursor="Play">
                 <div class="bt-img"><img width="1600" height="900" src="/assets/products/battled-rockets.webp" alt="" loading="lazy"></div>
-                <div class="bt-mtxt"><span>02</span><h4>Team Deathmatch</h4><p>Two teams, one scoreboard. Up to ten players, with optional bots.</p></div>
+                <div class="bt-mtxt"><span>02</span><h4>Team Deathmatch</h4><p>Two teams, up to ten players, optional bots.</p></div>
             </a>
             <a class="bt-mode" href="https://battled.io" target="_blank" rel="noopener" data-cursor="Play">
                 <div class="bt-img"><img width="1600" height="900" src="/assets/products/battled-cablecar.webp" alt="" loading="lazy"></div>
-                <div class="bt-mtxt"><span>03</span><h4>Conquest</h4><p>Fight over capture points and drain the enemy team's tickets to zero.</p></div>
+                <div class="bt-mtxt"><span>03</span><h4>Conquest</h4><p>Hold the points. Drain their tickets.</p></div>
             </a>
         </div>
     </div>
@@ -406,7 +406,7 @@
     <span class="eyebrow">Also from the studio</span>
     <a class="more-row" href="/storytime/" data-cursor="View">
         <span class="more-name">Storytime <em class="serif">— Quran Stories</em></span>
-        <span class="more-desc">Calm, illustrated stories for children at bedtime. No accounts, no tracking.</span>
+        <span class="more-desc">Illustrated bedtime stories for children. No tracking.</span>
         <span class="more-plat">iOS · Android</span>
         <span class="more-arrow" aria-hidden="true">↗</span>
     </a>
@@ -418,14 +418,14 @@
     <div class="sec-head">
         <span class="eyebrow">What we do for you</span>
         <h2 class="h2" data-split>Everything from <em class="serif">idea</em> to the App Store.</h2>
-        <p class="lead">One team for design, build and launch — so nothing gets lost in the handover. The same team that shipped everything above.</p>
+        <p class="lead">One team for design, build and launch — nothing lost in handover.</p>
     </div>
 
     <div class="bento" id="bento">
         <article class="card glow c-wide c-tall">
             <div class="card-ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/></svg></div>
             <h3><a class="card-link" href="/services/app-development/">Mobile app development</a></h3>
-            <p>Native iOS and Android, or cross-platform when it makes sense. Architected to scale, tested properly, and shipped through store review without drama.</p>
+            <p>Native iOS and Android, or cross-platform when it fits. Built to scale, shipped without drama.</p>
             <div class="tags"><span>Swift</span><span>Kotlin</span><span>Flutter</span><span>React Native</span></div>
             <div class="card-vis vis-phones" aria-hidden="true">
                 <img width="600" height="1298" src="/assets/products/replate-4.webp" alt="" loading="lazy">
@@ -435,25 +435,25 @@
         <article class="card glow">
             <div class="card-ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r=".6"/><circle cx="17.5" cy="14" r=".6"/></svg></div>
             <h3><a class="card-link" href="/services/game-development/">Game development</a></h3>
-            <p>From pocket arcade to real-time multiplayer in the browser. Built for touch, tuned for feel.</p>
+            <p>Pocket arcade to real-time browser multiplayer.</p>
             <div class="tags"><span>Flutter</span><span>Three.js</span><span>Multiplayer</span></div>
         </article>
         <article class="card glow">
             <div class="card-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg></div>
             <h3><a class="card-link" href="/services/web-development/">Websites &amp; web apps</a></h3>
-            <p>Fast, accessible, search-friendly — from marketing sites like this one to full product dashboards.</p>
+            <p>Fast, accessible, search-friendly sites and dashboards.</p>
             <div class="tags"><span>TypeScript</span><span>React</span><span>Node</span></div>
         </article>
         <article class="card glow">
             <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M12 19l7-7a4.5 4.5 0 0 0-6.4-6.3L4 14.4V20h5.6z"/><path d="M14.5 6.5l3 3"/></svg></div>
             <h3>UI/UX design</h3>
-            <p>Wireframes, prototypes and design systems — interfaces that make sense the first time you open them.</p>
+            <p>Prototypes and design systems that make sense first time.</p>
             <div class="tags"><span>Figma</span><span>Prototyping</span><span>Motion</span></div>
         </article>
         <article class="card glow c-wide">
             <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
             <h3>Launch, growth &amp; support</h3>
-            <p>Store submissions, App Store optimisation, analytics, in-app purchases and ongoing releases. We don't disappear the week after go-live.</p>
+            <p>Store submissions, ASO, analytics and ongoing releases. We stay after go-live.</p>
             <div class="tags"><span>ASO</span><span>Analytics</span><span>In-app purchases</span><span>CI/CD</span></div>
             <svg class="card-vis vis-chart" viewBox="0 0 220 120" fill="none" aria-hidden="true">
                 <path class="chart-line" pathLength="1" d="M4 110 C40 104 50 86 80 80 S120 60 140 50 S190 18 216 8" stroke="url(#chG)" stroke-width="3" stroke-linecap="round"/>
@@ -469,16 +469,16 @@
     <div class="shell sec-head">
         <span class="eyebrow">Clients</span>
         <h2 class="h2" data-split>Trusted with apps used by <em class="serif">millions</em>.</h2>
-        <p class="lead">Alongside our own products, we've delivered mobile work for household-name brands in the UK and beyond.</p>
+        <p class="lead">Mobile work for household-name brands in the UK and beyond.</p>
     </div>
 
     <div class="shell client-list">
-        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/sky.svg" alt="" width="52" height="52">Sky</h3><p>Mobile apps serving millions of daily active users across iOS and Android for one of the UK's largest media companies.</p><span>Media</span></article>
-        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/justeat.png" alt="" width="52" height="52">Just Eat</h3><p>Consumer-facing features that improved the ordering experience across multiple markets.</p><span>Marketplace</span></article>
-        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/paypoint.svg" alt="" width="52" height="52">PayPoint</h3><p>Mobile and payments technology for a business powering everyday transactions across thousands of UK retail sites.</p><span>Payments</span></article>
-        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/talabat.svg" alt="" width="52" height="52">Talabat</h3><p>Consumer mobile apps for the Middle East's leading food delivery platform.</p><span>Food delivery</span></article>
-        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/motorway.png" alt="" width="52" height="52">Motorway</h3><p>Mobile product work for the UK's leading online car marketplace — sell your car in a few taps.</p><span>Automotive</span></article>
-        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/firstdirect.svg" alt="" width="52" height="52">First Direct</h3><p>Mobile banking experiences for one of the UK's best-known digital banks.</p><span>Banking</span></article>
+        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/sky.svg" alt="" width="52" height="52">Sky</h3><p>Apps for millions of daily users at one of the UK's largest media companies.</p><span>Media</span></article>
+        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/justeat.png" alt="" width="52" height="52">Just Eat</h3><p>Ordering features across multiple markets.</p><span>Marketplace</span></article>
+        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/paypoint.svg" alt="" width="52" height="52">PayPoint</h3><p>Payments tech behind thousands of UK retail sites.</p><span>Payments</span></article>
+        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/talabat.svg" alt="" width="52" height="52">Talabat</h3><p>Apps for the Middle East's leading food delivery platform.</p><span>Food delivery</span></article>
+        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/motorway.png" alt="" width="52" height="52">Motorway</h3><p>Product work for the UK's leading online car marketplace.</p><span>Automotive</span></article>
+        <article class="client-row"><h3><img class="client-ico" src="/assets/clients/firstdirect.svg" alt="" width="52" height="52">First Direct</h3><p>Mobile banking for one of the UK's best-known digital banks.</p><span>Banking</span></article>
     </div>
 </section>
 
@@ -488,14 +488,14 @@
         <div class="proc-side">
             <span class="eyebrow">Process</span>
             <h2 class="h2" data-split>Four steps. <em class="serif">No mystery.</em></h2>
-            <p class="lead">You'll always know exactly where your project stands — and you'll talk to the people building it.</p>
+            <p class="lead">You'll always know where things stand — and talk to the people building it.</p>
         </div>
         <ol class="proc-steps" id="procSteps">
             <li class="proc-line" aria-hidden="true"><i id="procFill"></i></li>
-            <li class="proc-step"><span class="proc-n">01</span><div><h3>Discover</h3><p>We learn your business, users and goals — then agree the scope that actually delivers them.</p></div></li>
-            <li class="proc-step"><span class="proc-n">02</span><div><h3>Design</h3><p>Wireframes and clickable prototypes, iterated together until the experience feels right.</p></div></li>
-            <li class="proc-step"><span class="proc-n">03</span><div><h3>Build</h3><p>Clean, tested code shipped in short cycles, with a working demo at the end of each one.</p></div></li>
-            <li class="proc-step"><span class="proc-n">04</span><div><h3>Launch</h3><p>Store submission, go-live support, and a long-term partnership after release.</p></div></li>
+            <li class="proc-step"><span class="proc-n">01</span><div><h3>Discover</h3><p>Your goals, users and the scope that delivers them.</p></div></li>
+            <li class="proc-step"><span class="proc-n">02</span><div><h3>Design</h3><p>Clickable prototypes, refined together.</p></div></li>
+            <li class="proc-step"><span class="proc-n">03</span><div><h3>Build</h3><p>Tested code in short cycles, with a demo each time.</p></div></li>
+            <li class="proc-step"><span class="proc-n">04</span><div><h3>Launch</h3><p>Store submission, go-live and support after.</p></div></li>
         </ol>
     </div>
 </section>
@@ -528,12 +528,12 @@
         <div class="contact-side">
             <span class="eyebrow">Contact</span>
             <h2 class="h2" data-split>Got an idea? <em class="serif">Let's talk.</em></h2>
-            <p class="lead">An app, a site, a game, or a rough idea on the back of an envelope. We'll tell you honestly what it takes.</p>
+            <p class="lead">An app, a game, a site or a rough idea — we'll tell you honestly what it takes.</p>
             <a href="mailto:hello@compution.co.uk" class="mail-big" data-cursor="Email">hello@compution.co.uk</a>
             <ul class="next-list">
-                <li><b>1</b><span>We reply within one working day — usually the same one.</span></li>
-                <li><b>2</b><span>A short call to understand the idea and the constraints.</span></li>
-                <li><b>3</b><span>A clear proposal: scope, timeline and cost. No surprises.</span></li>
+                <li><b>1</b><span>A reply within one working day.</span></li>
+                <li><b>2</b><span>A short call about the idea.</span></li>
+                <li><b>3</b><span>A clear proposal: scope, timeline, cost.</span></li>
             </ul>
         </div>
 
@@ -610,7 +610,7 @@
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 
 <script type="application/ld+json">
 {

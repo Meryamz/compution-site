@@ -109,7 +109,7 @@
 
     if (!reduce) {
         gsap.to('.hero-inner', { yPercent: -18, autoAlpha: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-        gsap.to('.hero-gl', { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+        gsap.to('.hero-gl', { scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     }
 
     /* ------------------------------------------------------------ nav + progress */
@@ -122,6 +122,7 @@
         lastY = y;
         var max = doc.scrollHeight - window.innerHeight;
         prog.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+        updateRail(y, max);
         updateTheme();
     }
     if (lenis) lenis.on('scroll', onScroll); else window.addEventListener('scroll', onScroll, { passive: true });
@@ -157,11 +158,11 @@
         var setX = gsap.quickSetter(track, 'x', 'px'), setSkew = gsap.quickSetter(track, 'skewX', 'deg');
         gsap.ticker.add(function (t, dt) {
             var half = track.scrollWidth / 2; if (!half) return;
-            var speed = (reduce ? 0 : 1.1) + Math.min(Math.abs(vel) / 120, 22);
+            var speed = (reduce ? 0 : 1.1) + Math.min(Math.abs(vel) / 300, 5);
             x += dir * speed * (dt / 16.67);
             if (x <= -half) x += half; if (x > 0) x -= half;
             vel *= .92;
-            skew += ((reduce ? 0 : gsap.utils.clamp(-14, 14, -vel / 160)) - skew) * .1;
+            skew += ((reduce ? 0 : gsap.utils.clamp(-4, 4, -vel / 400)) - skew) * .1;
             setX(x); setSkew(skew);
         });
     })();
@@ -341,6 +342,34 @@
 
     /* ========================================================== helpers */
 
+    /* Scroll companion: the brand mark glides down a rail on the right,
+       trailing the scroll slightly, and names the section in view. */
+    var railState;
+    function updateRail(y, max) {
+        if (!railState) {
+            var rail = $('#rail'); if (!rail) { railState = { off: true }; return; }
+            var SECTIONS = [['top', 'Intro'], ['studio', 'Studio'], ['products', 'Products'], ['replate', 'REPLATE'], ['umpteen', 'Umpteen'], ['battled', 'Battled'], ['services', 'Services'], ['clients', 'Clients'], ['process', 'Process'], ['faq', 'FAQ'], ['contact', 'Contact']];
+            railState = {
+                rail: rail, fill: $('#railFill'), label: $('#railLabel'), cur: 'Intro',
+                secs: SECTIONS.map(function (s) { return [document.getElementById(s[0]), s[1]]; }).filter(function (s) { return s[0]; }),
+                moveY: gsap.quickTo('#railMark', 'y', { duration: reduce ? 0 : 1.1, ease: 'power3.out' }),
+                fillTo: gsap.quickTo('#railFill', 'scaleY', { duration: reduce ? 0 : 1.1, ease: 'power3.out' })
+            };
+        }
+        var st = railState; if (st.off) return;
+        var p = max > 0 ? Math.min(1, y / max) : 0;
+        st.rail.classList.toggle('is-on', y > window.innerHeight * .5);
+        st.moveY(p * st.rail.clientHeight);
+        st.fillTo(p);
+        var mid = window.innerHeight * .45, name = st.secs[0][1];
+        for (var i = 0; i < st.secs.length; i++) if (st.secs[i][0].getBoundingClientRect().top <= mid) name = st.secs[i][1];
+        if (name !== st.cur) {
+            st.cur = name; var l = st.label;
+            l.classList.add('is-swap');
+            setTimeout(function () { l.textContent = st.cur; l.classList.remove('is-swap'); }, 220);
+        }
+    }
+
     function initCursor() {
         var c = $('#cursor'), lbl = $('#cursorLabel');
         var xTo = gsap.quickTo(c, 'x', { duration: .35, ease: 'power3' }), yTo = gsap.quickTo(c, 'y', { duration: .35, ease: 'power3' });
@@ -441,18 +470,18 @@
             'precision mediump float;uniform vec2 R;uniform float T;uniform vec2 M;',
             'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
             'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
-            'float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}',
+            'float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}',
             'void main(){vec2 uv=gl_FragCoord.xy/R.xy;vec2 p=(gl_FragCoord.xy-.5*R.xy)/R.y;',
-            'float t=T*.06;vec2 m=(M-.5)*vec2(R.x/R.y,1.);',
-            'p+= (m-p)*.08*exp(-length(p-m)*1.5);',
+            'float t=T*.022;vec2 m=(M-.5)*vec2(R.x/R.y,1.);',
+            'p+= (m-p)*.035*exp(-length(p-m)*1.5);',
             'vec2 q=vec2(fbm(p*1.4+t),fbm(p*1.4+vec2(5.2,1.3)-t));',
-            'vec2 r=vec2(fbm(p*1.6+3.*q+vec2(1.7,9.2)+t*1.4),fbm(p*1.6+3.*q+vec2(8.3,2.8)-t));',
-            'float f=fbm(p*1.2+3.5*r);',
+            'vec2 r=vec2(fbm(p*1.3+2.2*q+vec2(1.7,9.2)+t*1.2),fbm(p*1.3+2.2*q+vec2(8.3,2.8)-t));',
+            'float f=fbm(p*1.1+2.4*r);',
             'vec3 bg=vec3(.027,.031,.047);',
-            'vec3 c=mix(bg,vec3(.20,.83,.60),smoothstep(.35,.95,f)*.85);',
-            'c=mix(c,vec3(.23,.51,.96),smoothstep(.2,.9,length(q))*.75);',
-            'c=mix(c,vec3(.55,.36,.96),smoothstep(.45,1.,r.x)*.8);',
-            'c*=.25+.95*f*f;',
+            'vec3 c=mix(bg,vec3(.20,.83,.60),smoothstep(.35,.95,f)*.5);',
+            'c=mix(c,vec3(.23,.51,.96),smoothstep(.2,.9,length(q))*.45);',
+            'c=mix(c,vec3(.55,.36,.96),smoothstep(.45,1.,r.x)*.45);',
+            'c*=.22+.7*f*f;',
             'float v=smoothstep(1.25,.25,length((uv-vec2(.62,.55))*vec2(1.2,1.)));c*=mix(.35,1.,v);',
             'c+= (h(gl_FragCoord.xy+T)-.5)*.025;',
             'gl_FragColor=vec4(c,1.);}'
@@ -475,7 +504,7 @@
         (function loop() {
             requestAnimationFrame(loop);
             if (!visible || document.hidden) return;
-            mx += (tx - mx) * .04; my += (ty - my) * .04;
+            mx += (tx - mx) * .02; my += (ty - my) * .02;
             gl.uniform2f(uR, cv.width, cv.height);
             gl.uniform1f(uT, (performance.now() - t0) / 1000);
             gl.uniform2f(uM, mx, my);
