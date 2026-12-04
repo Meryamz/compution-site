@@ -139,9 +139,6 @@ html.lenis,html.lenis body{height:auto}
 .hero-gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2;background:radial-gradient(60% 60% at 70% 30%,rgba(59,130,246,.35),transparent 70%),radial-gradient(50% 50% at 20% 70%,rgba(52,211,153,.25),transparent 70%),radial-gradient(40% 40% at 80% 80%,rgba(139,92,246,.3),transparent 70%),#07080c}
 .hero-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,8,12,.15) 0%,rgba(7,8,12,0) 40%,rgba(7,8,12,.55) 80%,var(--bg) 100%)}
 .hero-inner{position:relative}
-.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);font-size:13.5px;color:rgba(255,255,255,.85);transition:background .3s}
-.hero-badge:hover{background:rgba(255,255,255,.12)}
-.hero-badge b{color:#fff;font-weight:600}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 .hero-kicker{margin:26px 0 0;font:500 clamp(11px,1vw,13px)/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
@@ -162,9 +159,7 @@ html.lenis,html.lenis body{height:auto}
 .live-chip:hover{background:rgba(255,255,255,.06)}
 .live-chip.is-own small{color:rgba(52,211,153,.8)}
 @media (prefers-reduced-motion:reduce){.live-track{animation:none;width:auto;flex-wrap:wrap}.live-set{flex-wrap:wrap}.live-set[aria-hidden]{display:none}.hero-live{-webkit-mask:none;mask:none}}
-.live-chip img,.chip-ico{width:40px;height:40px;border-radius:11px;flex:none;object-fit:cover}
-.chip-ico{display:grid;place-items:center;font:800 20px/1 var(--f-display)}
-.battled-ico{background:linear-gradient(135deg,#f5b301,#e86a1a);color:#1a1200}
+.live-chip img{width:40px;height:40px;border-radius:11px;flex:none;object-fit:cover}
 .live-chip b{display:block;font:600 15px/1.2 var(--f-display);letter-spacing:-.01em}
 .live-chip small{display:block;font-size:12.5px;color:rgba(255,255,255,.55);margin-top:3px}
 .hero-scroll{position:absolute;right:var(--pad);bottom:clamp(36px,5vw,64px);display:none;flex-direction:column;align-items:center;gap:12px;font:500 11px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);writing-mode:vertical-rl}
@@ -452,9 +447,6 @@ html.lenis,html.lenis body{height:auto}
 .f-col a{font-size:15px;color:#c9ccd5;transition:color .3s,transform .4s var(--ease);width:max-content}
 .f-col a:hover{color:#fff;transform:translateX(4px)}
 .f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-.wordmark{display:flex;justify-content:center;font:800 clamp(80px,21.5vw,340px)/.78 var(--f-display);letter-spacing:-.07em;margin-top:40px;user-select:none;color:transparent;padding-bottom:.04em;overflow:hidden}
-.wordmark span{display:inline-block;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.06) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .7s var(--ease)}
-.wordmark span:hover{transform:translateY(-12%) rotate(-4deg)}
 @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}.f-about{grid-column:1/-1}}
 
 /* ---------- reduced motion ---------- */

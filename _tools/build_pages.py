@@ -36,8 +36,8 @@ e = html.escape
 def stores(key, cursor='Open'):
     s = STORE[key]
     return ('<div class="stores">'
-            f'<a class="store" href="{s["ios"]}" target="_blank" rel="noopener" data-magnet data-cursor="{cursor}">{APPLE}<span><small>Download on the</small><b>App Store</b></span></a>'
-            f'<a class="store" href="{s["android"]}" target="_blank" rel="noopener" data-magnet data-cursor="{cursor}">{PLAY}<span><small>Get it on</small><b>Google Play</b></span></a>'
+            f'<a class="store" data-store="ios" href="{s["ios"]}" target="_blank" rel="noopener" data-magnet data-cursor="{cursor}">{APPLE}<span><small>Download on the</small><b>App Store</b></span></a>'
+            f'<a class="store" data-store="android" href="{s["android"]}" target="_blank" rel="noopener" data-magnet data-cursor="{cursor}">{PLAY}<span><small>Get it on</small><b>Google Play</b></span></a>'
             '</div>')
 
 
@@ -116,7 +116,7 @@ def head(p):
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body class="pg" style="--acc:{p.get("acc", "#34d399")}">
+<body class="pg" style="--acc:{p.get("acc", "#34d399")}{';--acc2:' + p['acc2'] if p.get('acc2') else ''}">
 <a class="skip" href="#main">Skip to content</a>
 '''
 
@@ -187,7 +187,6 @@ FOOTER = f'''<footer class="footer">
             <span>Designed &amp; built in the UK</span>
         </div>
     </div>
-    <div class="wordmark" id="wordmark" aria-hidden="true"><span>c</span><span>o</span><span>m</span><span>p</span><span>u</span><span>t</span><span>i</span><span>o</span><span>n</span></div>
 </footer>'''
 
 TAIL = '\n<script src="/assets/site.js" defer></script>\n</body>\n</html>\n'
@@ -199,7 +198,7 @@ def final_cta(heading, body):
 
 
 def page(p, body):
-    return head(p) + NAV + '<main id="main">\n' + body + '\n</main>\n' + FOOTER + TAIL
+    return head(p) + NAV + '<main id="main">\n' + body + '\n</main>\n' + FOOTER + TAIL.replace('</body>', p.get('script', '') + '</body>')
 
 
 def write(path, content):
@@ -342,7 +341,7 @@ def build_battled():
         ('Can I play Battled on my phone?', 'Yes. Battled works in desktop and mobile browsers, with on-screen touch controls on phones and tablets.'),
         ('What age is Battled for?', 'Battled has stylised shooting and combat, and is for players aged 16 and over.'),
     ]
-    p = dict(path='/battled/', og='/assets/og/battled.jpg', acc='#f5b301',
+    p = dict(path='/battled/', og='/assets/og/battled.jpg', acc='#f5b301', acc2='#ef4444',
              title='Battled — Free Multiplayer Browser Shooter | battled.io',
              og_title='Battled — free multiplayer arena combat in your browser',
              desc='Battled is a free multiplayer shooter you play in your browser: free-for-all, team deathmatch and conquest across four maps, for up to ten players. No download, no account.')
@@ -374,7 +373,7 @@ def build_battled():
     <div class="shell pg-grid">
         <div>
             {crumbs_html(trail)}
-            <div class="pg-kicker"><span class="p-live"><i></i>Live at battled.io</span></div>
+            <div class="pg-kicker"><img src="/assets/products/battled-icon.svg" alt="Battled icon" width="60" height="60"><span class="p-live"><i></i>Live at battled.io</span></div>
             <h1>Free multiplayer arena combat, <em class="serif">straight in your browser.</em></h1>
             <p class="pg-lede">Battled is a fast online shooter for up to ten players. Parachute in, pick your loadout and fight it out in free-for-all, team deathmatch or conquest across four hand-built maps — on desktop or phone, with no download and no account.</p>
             <div class="pg-cta-row"><a href="https://battled.io" class="btn btn-amber btn-lg" target="_blank" rel="noopener" data-magnet><span class="btn-roll">Play free at battled.io</span>{OUT_ARROW}</a></div>
@@ -442,7 +441,7 @@ def build_storytime():
         ('Does Storytime need an account?', 'No. There is no sign-up. See the <a href="/storytime/privacy/">Storytime privacy policy</a> for exactly how the app handles data.'),
         ('Which devices does Storytime work on?', 'iPhone, iPad and Android.'),
     ]
-    p = dict(path='/storytime/', og='/assets/og/storytime.jpg', acc='#fbbf24',
+    p = dict(path='/storytime/', og='/assets/og/storytime.jpg', acc='#e9c46a', acc2='#3b4a9c',
              title='Storytime — Quran Stories for Kids, Narrated & Illustrated',
              og_title='Storytime — Quran stories for children, narrated and illustrated',
              desc='Storytime brings Quran stories and the stories of the Prophets to life for children, with narration and colourful illustrations. Free on iPhone, iPad and Android.',
@@ -480,6 +479,11 @@ def build_storytime():
         <article class="feat"><h3>Values through stories</h3><p>Learn about faith, good character and Islamic values through storytelling.</p></article>
         <article class="feat"><h3>New stories regularly</h3><p>More Quran stories and inspiring events from Islamic history are added over time.</p></article>
     </div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="shots-h">
+    <span class="eyebrow">Screenshots</span>
+    <h2 class="h2" id="shots-h">Every page, <em class="serif">illustrated.</em></h2>
     <div class="shots land">{shots_html}</div>
 </section>
 
@@ -492,6 +496,112 @@ def build_storytime():
 {cta}
 '''
     write('/storytime/', page(p, body))
+
+
+# =====================================================================
+# UMPTEEN
+# =====================================================================
+# Ads link to /umpteen/ (and /umpteen/install/), so the page keeps the
+# utm_ → Play install-referrer pass-through, and on a phone shows only
+# the matching store.
+UMPTEEN_SCRIPT = '''<script>
+(function () {
+    var utm = location.search.slice(1).split('&').filter(function (p) { return /^utm_/.test(p); }).join('&');
+    var ua = navigator.userAgent || '';
+    // iPadOS reports itself as a Mac; a touch screen gives it away.
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    document.querySelectorAll('.store[data-store]').forEach(function (a) {
+        if (utm && a.dataset.store === 'android') a.href += '&referrer=' + encodeURIComponent(utm);
+        if ((ios && a.dataset.store === 'android') || (android && a.dataset.store === 'ios')) a.hidden = true;
+    });
+})();
+</script>
+'''
+
+
+def build_umpteen():
+    trail = [('Home', '/'), ('Products', '/#products'), ('Umpteen', '/umpteen/')]
+    faq = [
+        ('Is Umpteen free?', 'Yes. Umpteen is free to download and play on the App Store and Google Play.'),
+        ('Do I need Wi-Fi to play?', 'No. Most games play fully offline, so Umpteen is perfect for flights, trains and road trips. Online games with friends need a connection.'),
+        ('Do I need an account?', 'No. There is no sign-up — download Umpteen and start playing.'),
+        ('Can two people play on one phone?', 'Yes. Many games support pass-the-phone two-player battles on a single device, and Play Together links two phones for one game.'),
+        ('Can I play friends online?', 'Yes. Add friends with a friend code and play them online, then climb the ranks and leaderboards.'),
+        ('Which devices does Umpteen run on?', 'iPhone, iPad and Android phones and tablets.'),
+    ]
+    p = dict(path='/umpteen/', og='/umpteen/og.jpg', acc='#e879f9', acc2='#7c3aed', script=UMPTEEN_SCRIPT,
+             title='Umpteen — 100+ Games in One App (Offline, Free)',
+             og_title='Umpteen — 100+ games in one app',
+             desc='Umpteen is 100+ games in one small app: Ludo, chess, pool, solitaire, puzzles and more. Play offline, pass the phone, or play friends online. Free on iPhone, iPad and Android.',
+             head_extra='<meta name="apple-itunes-app" content="app-id=6806872151">\n')
+    shots = [f'/assets/products/umpteen-{i}.webp' for i in range(1, 7)]
+    app = app_ld('Umpteen', '/umpteen/', p['desc'], 'GameApplication', 'umpteen', '/assets/products/umpteen-icon.png', shots,
+                 {'alternateName': 'Umpteen: Fun Games'})
+    p['ld'] = [webpage_ld(p, app['@id']), app, crumbs_ld(trail), faq_ld(faq)]
+    caps = ['100+ games in one app', 'Premium golf', 'Online chess with friends', 'Ranks, points and leaderboards', 'Offline artillery', 'Two-player air hockey']
+    shots_html = ''.join(f'<figure><img src="{s}" alt="Umpteen — {e(c)}" width="600" height="1300" loading="lazy"><figcaption>{e(c)}</figcaption></figure>' for s, c in zip(shots, caps))
+    games = ['Ludo', 'Chess', 'Solitaire', 'Mahjong', 'Air Hockey', 'Pool Hall', 'Mini Golf', 'Gin Rummy', 'Backgammon', 'Dominoes', 'Snooker', 'Block Puzzle']
+    games_html = ''.join(f'\n            <li>{g}</li>' for g in games)
+    cta = final_cta('Designed and built by Compution.', 'Umpteen is one of our own games. Want a game or app made with the same care? We build for iOS, Android and the web.')
+    body = f'''
+<section class="pg-hero">
+    <div class="shell pg-grid">
+        <div>
+            {crumbs_html(trail)}
+            <div class="pg-kicker"><img src="/assets/products/umpteen-icon.png" alt="Umpteen app icon" width="60" height="60"><span class="p-live"><i></i>Free on iPhone, iPad &amp; Android</span></div>
+            <h1>100+ games. <em class="serif">One small app.</em></h1>
+            <p class="pg-lede">Delete your other games. Umpteen packs board, card, puzzle, word, arcade and sports games into one download — play offline on the train, pass the phone for two-player battles, or take on friends online. No sign-up.</p>
+            {stores("umpteen", "Play")}
+            <p class="pg-links"><a href="/minigames/support/">Support</a> · <a href="/minigames/privacy/">Privacy policy</a> · <a href="/minigames/terms/">Terms</a></p>
+        </div>
+        <div class="pg-media phones">
+            <img src="{shots[0]}" alt="Umpteen home screen: 100+ games in one app" width="600" height="1300" fetchpriority="high">
+            <img src="{shots[2]}" alt="Umpteen online chess with friends" width="600" height="1300">
+        </div>
+    </div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="feat-h">
+    <span class="eyebrow">Features</span>
+    <h2 class="h2" id="feat-h">Every kind of game, <em class="serif">in your pocket.</em></h2>
+    <div class="feat-grid">
+        <article class="feat"><h3>100+ games, one download</h3><p>Ludo, chess, pool, tanks, solitaire, word games, block puzzles and lots more — without filling your phone with apps.</p></article>
+        <article class="feat"><h3>No Wi-Fi? No problem</h3><p>Most games play fully offline. Perfect for flights, trains and road trips.</p></article>
+        <article class="feat"><h3>Pass the phone</h3><p>Two players, one device. Hand it across the table for head-to-head battles.</p></article>
+        <article class="feat"><h3>Play Together</h3><p>Link two phones for one game, side by side.</p></article>
+        <article class="feat"><h3>Play friends online</h3><p>Add friends with a friend code and take them on wherever they are.</p></article>
+        <article class="feat"><h3>Climb the ranks</h3><p>Earn points as you play and work your way up the leaderboards.</p></article>
+    </div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="shots-h">
+    <span class="eyebrow">Screenshots</span>
+    <h2 class="h2" id="shots-h">Quick to open, <em class="serif">hard to put down.</em></h2>
+    <div class="shots">{shots_html}</div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="games-h">
+    <div class="pg-grid">
+        <div>
+            <span class="eyebrow">The games</span>
+            <h2 class="h2" id="games-h">Classics, arcade, puzzles <em class="serif">and more.</em></h2>
+            <p class="lead">A taste of what's inside — with new games added over time.</p>
+        </div>
+        <ul class="ticks">{games_html}
+        </ul>
+    </div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="faq-h">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="h2" id="faq-h">Umpteen questions, <em class="serif">answered.</em></h2>
+    {faq_html(faq)}
+    <div style="margin-top:40px">{stores("umpteen", "Play")}</div>
+</section>
+{cta}
+'''
+    write('/umpteen/', page(p, body))
 
 
 # =====================================================================
@@ -650,7 +760,7 @@ def build_services():
         'Built for the <em class="serif">web.</em>',
         [('Battled', '/battled/', B_ICON, 'A real-time multiplayer game that runs entirely in the browser — TypeScript, React and Three.js.'),
          ('compution.co.uk', '/', icon('/assets/logo/icon-512.png'), 'This site: WebGL hero, smooth scroll-driven animation and structured data throughout.'),
-         ('Umpteen landing page', '/umpteen/', icon('/assets/products/umpteen-icon.png'), 'A lightweight product page that sends each phone straight to the right store.')],
+         ('Umpteen product page', '/umpteen/', icon('/assets/products/umpteen-icon.png'), 'A product page that sends each phone straight to the right store, passing ad campaign tags through to Google Play.')],
         'We also bring experience from digital products for brands including:',
         ['TypeScript', 'React', 'Node', 'Three.js', 'WebGL', 'GSAP', 'HTML &amp; CSS', 'Structured data', 'Core Web Vitals'],
         [COMMON_FAQ['cost'],
@@ -707,6 +817,7 @@ if __name__ == '__main__':
     build_replate()
     build_battled()
     build_storytime()
+    build_umpteen()
     build_services()
     build_404()
     sync_home_footer()

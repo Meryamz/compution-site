@@ -79,7 +79,7 @@
     });
     if (!reduce) {
         gsap.set(heroLines, { yPercent: 110, rotate: 4, transformOrigin: '0 0' });
-        gsap.set('.hero-badge, [data-fade]', { y: 30, autoAlpha: 0 });
+        gsap.set('[data-fade]', { y: 30, autoAlpha: 0 });
     }
 
     var loader = $('#loader');
@@ -99,8 +99,7 @@
     function intro() {
         if (reduce) return;
         var tl = gsap.timeline();
-        tl.to('.hero-badge', { y: 0, autoAlpha: 1, duration: .9, ease: 'expo.out' })
-          .to(heroLines, { yPercent: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: .12 }, '-=.7')
+        tl.to(heroLines, { yPercent: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: .12 })
           .to('[data-fade]', { y: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', stagger: .1 }, '-=1');
     }
 
@@ -312,7 +311,6 @@
     /* ------------------------------------------------------------ contact + footer */
     gsap.from('.form-panel', { y: 80, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.contact-wrap', start: 'top 80%' } });
     gsap.from('.next-list li', { x: -30, autoAlpha: 0, duration: .9, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.next-list', start: 'top 90%' } });
-    gsap.from('#wordmark span', { yPercent: 100, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: '#wordmark', start: 'top 98%' } });
 
     /* ------------------------------------------------------------ pointer FX */
     if (fine) {
