@@ -2,6 +2,9 @@
 
 > Compution Ltd is a UK software studio (registered in England & Wales) that designs, builds and launches mobile apps for iPhone and Android, games for mobile and the browser, and websites and web apps — for clients and as its own products. Contact: hello@compution.co.uk
 
+## About
+- [About Compution](https://compution.co.uk/about/): who we are and what we build — mobile apps, games, websites, web apps, back-ends and integrations, in Swift, Kotlin, Java, Flutter, TypeScript, Python and more.
+
 ## Services
 - [Mobile app development](https://compution.co.uk/services/app-development/): native iOS (Swift) and Android (Kotlin), or cross-platform (Flutter, React Native); UI/UX, in-app purchases, store launch and ASO, ongoing support.
 - [Game development](https://compution.co.uk/services/game-development/): mobile games, browser games (Three.js, TypeScript) and real-time multiplayer.

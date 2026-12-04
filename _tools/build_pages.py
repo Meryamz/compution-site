@@ -128,6 +128,7 @@ NAV = f'''<header class="nav is-solid" id="nav">
             <a class="nav-link" href="/#products"><span>Products</span></a>
             <a class="nav-link" href="/#services"><span>Services</span></a>
             <a class="nav-link" href="/#clients"><span>Clients</span></a>
+            <a class="nav-link" href="/about/"><span>About</span></a>
             <a class="nav-link" href="/#faq"><span>FAQ</span></a>
         </nav>
         <div class="nav-right">
@@ -141,8 +142,9 @@ NAV = f'''<header class="nav is-solid" id="nav">
         <a href="/#products"><sup>01</sup>Products</a>
         <a href="/#services"><sup>02</sup>Services</a>
         <a href="/#clients"><sup>03</sup>Clients</a>
-        <a href="/#faq"><sup>04</sup>FAQ</a>
-        <a href="/#contact"><sup>05</sup>Contact</a>
+        <a href="/about/"><sup>04</sup>About</a>
+        <a href="/#faq"><sup>05</sup>FAQ</a>
+        <a href="/#contact"><sup>06</sup>Contact</a>
     </nav>
     <div class="drawer-foot"><a href="mailto:hello@compution.co.uk">hello@compution.co.uk</a><span>United Kingdom</span></div>
 </div>
@@ -164,7 +166,8 @@ FOOTER = f'''<footer class="footer">
                 <a href="/storytime/">Storytime</a>
             </div>
             <div class="f-col">
-                <h5>Services</h5>
+                <h5>Studio</h5>
+                <a href="/about/">About us</a>
                 <a href="/services/app-development/">App development</a>
                 <a href="/services/game-development/">Game development</a>
                 <a href="/services/web-development/">Web development</a>
@@ -344,7 +347,7 @@ def build_battled():
     p = dict(path='/battled/', og='/assets/og/battled.jpg', acc='#f5b301', acc2='#ef4444',
              title='Battled — Free Multiplayer Browser Shooter | battled.io',
              og_title='Battled — free multiplayer arena combat in your browser',
-             desc='Battled is a free multiplayer shooter you play in your browser: free-for-all, team deathmatch and conquest across four maps, for up to ten players. No download, no account.')
+             desc='Battled is a free multiplayer shooter in your browser: free-for-all, team deathmatch and conquest for up to ten players. No download, no account.')
     shots = [('gameplay', 'A firefight on the hills of Kestrel Basin'), ('drop', 'Every match starts with a parachute drop'),
              ('airstrike', 'Call in an airstrike over Ember Yard'), ('rockets', 'Fighting through the Ember Yard quarry'),
              ('zipline', 'Ziplines and river ferries on Sunken Grove'), ('cablecar', 'Ride the cable car across Frostline'),
@@ -530,10 +533,10 @@ def build_umpteen():
         ('Can I play friends online?', 'Yes. Add friends with a friend code and play them online, then climb the ranks and leaderboards.'),
         ('Which devices does Umpteen run on?', 'iPhone, iPad and Android phones and tablets.'),
     ]
-    p = dict(path='/umpteen/', og='/umpteen/og.jpg', acc='#e879f9', acc2='#7c3aed', script=UMPTEEN_SCRIPT,
+    p = dict(path='/umpteen/', og='/assets/og/umpteen.jpg', acc='#e879f9', acc2='#7c3aed', script=UMPTEEN_SCRIPT,
              title='Umpteen — 100+ Games in One App (Offline, Free)',
              og_title='Umpteen — 100+ games in one app',
-             desc='Umpteen is 100+ games in one small app: Ludo, chess, pool, solitaire, puzzles and more. Play offline, pass the phone, or play friends online. Free on iPhone, iPad and Android.',
+             desc='100+ games in one small app: Ludo, chess, pool, solitaire, puzzles and more. Play offline, pass the phone or play friends online. Free on iPhone and Android.',
              head_extra='<meta name="apple-itunes-app" content="app-id=6806872151">\n')
     shots = [f'/assets/products/umpteen-{i}.webp' for i in range(1, 7)]
     app = app_ld('Umpteen', '/umpteen/', p['desc'], 'GameApplication', 'umpteen', '/assets/products/umpteen-icon.png', shots,
@@ -688,7 +691,7 @@ def icon(src, alt=''):
 
 
 PLUS_ICON = '<span class="chip-ico" aria-hidden="true" style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#34d399,#8b5cf6);color:#05070d">+</span>'
-B_ICON = '<span class="chip-ico battled-ico" aria-hidden="true" style="width:52px;height:52px;border-radius:14px">B</span>'
+B_ICON = icon('/assets/products/battled-icon.svg')
 
 
 def build_services():
@@ -720,7 +723,7 @@ def build_services():
 
     service_page(
         'game-development', 'Game development', '#8b5cf6',
-        'Game Development Studio UK — Mobile & Browser Games | Compution',
+        'Game Development Studio UK — Mobile & Browser Games',
         'Compution is a UK game development studio building mobile games and real-time multiplayer browser games. Makers of Umpteen (100+ games) and Battled.',
         'Game development for <em class="serif">mobile and the browser.</em>',
         'From pocket-sized casual games to real-time multiplayer in the browser, we build games that feel great to play — tuned for touch, built to scale, and shipped. We\'ve launched two games of our own: Umpteen and Battled.',
@@ -772,6 +775,118 @@ def build_services():
 
 
 # =====================================================================
+# ABOUT
+# =====================================================================
+STACK = [
+    ('Mobile', ['Swift', 'SwiftUI', 'Kotlin', 'Java', 'Jetpack Compose', 'Dart', 'Flutter', 'React Native']),
+    ('Web', ['TypeScript', 'JavaScript', 'React', 'Node.js', 'HTML &amp; CSS', 'Accessibility', 'Technical SEO']),
+    ('Games &amp; 3D', ['Three.js', 'WebGL', 'Shaders', 'Unity', 'C#', 'Real-time multiplayer']),
+    ('Back-end &amp; delivery', ['Python', 'SQL', 'Firebase', 'REST APIs', 'WebSockets', 'Git', 'CI/CD', 'App Store Connect', 'Google Play Console']),
+]
+
+
+def build_about():
+    trail = [('Home', '/'), ('About', '/about/')]
+    faq = [
+        ('What kind of software does Compution build?', 'If it runs on a phone, in a browser or on a server, we build it: iPhone and Android apps, games, marketing websites, web apps and dashboards, and the back-ends, APIs and integrations that power them.'),
+        ('Which programming languages do you work in?', 'Swift and Kotlin (and Java) for native iOS and Android, Dart and Flutter for cross-platform apps, TypeScript and JavaScript for the web, C# for Unity, and Python and SQL on the server. We pick the language that suits the product, not the other way round.'),
+        ('Do you only build apps?', 'No. Mobile apps are a big part of what we do, but we also build <a href="/services/game-development/">games</a>, <a href="/services/web-development/">websites and web apps</a>, and the server-side software behind them.'),
+        ('Can you work on an existing app or website?', 'Yes. We can review an existing codebase, fix what\'s broken and carry on building it, as well as start new products from scratch.'),
+        COMMON_FAQ['talk'], COMMON_FAQ['cost'], COMMON_FAQ['where'],
+    ]
+    p = dict(path='/about/', og='/assets/og/home.jpg', acc='#34d399', acc2='#8b5cf6',
+             title='About Compution — UK Software Development Studio',
+             desc='Compution is a UK software studio. We build mobile apps, games, websites, web apps and back-ends in Swift, Kotlin, Java, Flutter, TypeScript and more.')
+    page_ld = webpage_ld(p, ORG_ID)
+    page_ld['@type'] = 'AboutPage'
+    p['ld'] = [page_ld, crumbs_ld(trail), faq_ld(faq)]
+
+    build = [
+        ('Mobile apps', 'iPhone and Android apps, native in Swift and Kotlin or cross-platform with Flutter — designed, built and taken all the way through the stores.', '/services/app-development/'),
+        ('Games', 'Casual mobile games and real-time multiplayer games that run straight in the browser.', '/services/game-development/'),
+        ('Websites', 'Fast, accessible marketing sites that are built to rank and easy to keep up to date.', '/services/web-development/'),
+        ('Web apps &amp; dashboards', 'Browser-based products, customer portals and admin tools — the software your team uses every day.', '/services/web-development/'),
+        ('Back-ends &amp; APIs', 'The servers, databases, sign-in, payments and real-time sync that sit behind an app or site.', None),
+        ('Integrations &amp; automation', 'Connecting the systems you already use, and small tools and scripts that take repetitive work off your plate.', None),
+    ]
+    build_html = ''.join(
+        f'<article class="feat"><h3>{h}</h3><p>{d}</p>' + (f'<p class="feat-more"><a href="{u}">More about {strip_tags(h).lower()}</a></p>' if u else '') + '</article>'
+        for h, d, u in build)
+    stack_html = ''.join(
+        f'<div class="stack-col"><h3>{g}</h3><div class="tags">' + ''.join(f'<span>{t}</span>' for t in ts) + '</div></div>'
+        for g, ts in STACK)
+    proof = [('REPLATE', '/replate/', icon('/assets/products/replate-icon.png'), 'Workout planner and gym log for iPhone and Android.'),
+             ('Umpteen', '/umpteen/', icon('/assets/products/umpteen-icon.png'), '100+ games in one app, with offline and online play.'),
+             ('Battled', '/battled/', B_ICON, 'Real-time multiplayer shooter that runs in the browser.'),
+             ('Storytime', '/storytime/', icon('/assets/products/storytime-icon.png'), 'Narrated, illustrated Quran stories for children.')]
+    proof_html = ''.join(f'<a href="{u}">{ico}<b>{e(n)}</b><span>{d}</span></a>' for n, u, ico, d in proof)
+    values = [
+        ('Talk to the builders', 'You work directly with the people designing and writing your software — no account managers, no telephone game.'),
+        ('Honest from day one', 'A clear written proposal with scope, timeline and cost. If something isn\'t worth building, we\'ll say so.'),
+        ('We run our own products', 'REPLATE, Umpteen, Battled and Storytime are ours. We deal with app reviews, updates, store policies and support emails ourselves, so we know what launching is really like.'),
+        ('Software that respects people', 'Fast, accessible and no more data-hungry than it needs to be. REPLATE has no account, no ads and no tracking — by choice.'),
+        ('Small team, big-company experience', 'We\'ve shipped mobile work used by millions for Sky, Just Eat and PayPoint, with the care of a studio small enough to answer its own email.'),
+        ('Here after launch', 'Releases, monitoring and improvements for as long as you need them. Software is never really finished.'),
+    ]
+    values_html = ''.join(f'<article class="feat"><h3>{h}</h3><p>{d}</p></article>' for h, d in values)
+    cta = final_cta('Got something to build?', 'An app, a game, a website or something that doesn\'t fit a box — tell us about it and we\'ll reply within one working day.')
+    body = f'''
+<section class="pg-hero">
+    <div class="shell pg-grid solo">
+        <div>
+            {crumbs_html(trail)}
+            <h1>We build software. <em class="serif">Whatever it runs on.</em></h1>
+            <p class="pg-lede">Compution is a small UK software studio. If it&#x27;s software, we build it — iPhone and Android apps, games, websites and web apps, and the servers, APIs and tools behind them. We&#x27;ve shipped mobile work used by millions for Sky, Just Eat and PayPoint, and we build and run products of our own.</p>
+            <div class="pg-cta-row">
+                <a href="/#contact" class="btn btn-grad btn-lg" data-magnet><span class="btn-roll">Start a project</span>{ARROW}</a>
+                <a href="/#products" class="btn btn-ghost btn-lg"><span class="btn-roll">See our work</span></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="build-h">
+    <span class="eyebrow">What we build</span>
+    <h2 class="h2" id="build-h">If it&#x27;s software, <em class="serif">we build it.</em></h2>
+    <p class="lead">One team for design, build and launch — whether that&#x27;s a phone app, a browser game or the system quietly running behind both.</p>
+    <div class="feat-grid">{build_html}</div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="stack-h">
+    <span class="eyebrow">Languages &amp; tools</span>
+    <h2 class="h2" id="stack-h">The right tool <em class="serif">for the job.</em></h2>
+    <p class="lead">We choose technology for what the product needs, not out of habit. A selection of what we work with every day:</p>
+    <div class="stack">{stack_html}</div>
+</section>
+
+<section class="pg-sec shell" aria-labelledby="proof-h">
+    <span class="eyebrow">Proof, not promises</span>
+    <h2 class="h2" id="proof-h">Built here. <em class="serif">Used out there.</em></h2>
+    <p class="lead">Four products of our own, live today:</p>
+    <div class="proof proof-4">{proof_html}</div>
+    <p class="lead" style="margin-top:44px">And mobile work for household-name brands, including:</p>
+    {CLIENTS_HTML}
+</section>
+
+<section class="pg-sec shell" aria-labelledby="values-h">
+    <span class="eyebrow">How we work</span>
+    <h2 class="h2" id="values-h">What you can <em class="serif">expect from us.</em></h2>
+    <div class="feat-grid">{values_html}</div>
+    <h3 class="h3-sub">Four steps. No mystery.</h3>
+    {STEPS}
+</section>
+
+<section class="pg-sec shell" aria-labelledby="faq-h">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="h2" id="faq-h">About us, <em class="serif">answered.</em></h2>
+    {faq_html(faq)}
+</section>
+{cta}
+'''
+    write('/about/', page(p, body))
+
+
+# =====================================================================
 # 404
 # =====================================================================
 def build_404():
@@ -794,7 +909,7 @@ def sync_home_footer():
         print('synced homepage footer')
 
 
-SITEMAP = ['/', '/replate/', '/umpteen/', '/battled/', '/storytime/',
+SITEMAP = ['/', '/about/', '/replate/', '/umpteen/', '/battled/', '/storytime/',
            '/services/app-development/', '/services/game-development/', '/services/web-development/',
            '/replate/support/', '/replate/privacy/', '/replate/terms/',
            '/minigames/support/', '/minigames/privacy/', '/minigames/terms/', '/minigames/delete-data/',
@@ -819,6 +934,7 @@ if __name__ == '__main__':
     build_storytime()
     build_umpteen()
     build_services()
+    build_about()
     build_404()
     sync_home_footer()
     build_sitemap()

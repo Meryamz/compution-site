@@ -35,7 +35,7 @@
     }
 
     var hasGsap = window.gsap && window.ScrollTrigger;
-    if (!hasGsap) { hideLoader(); return; }
+    if (!hasGsap) return;
 
     var gsap = window.gsap, ST = window.ScrollTrigger;
     gsap.registerPlugin(ST);
@@ -65,9 +65,7 @@
         });
     });
 
-    /* ------------------------------------------------------------ loader + intro */
-    var seen = false;
-    try { seen = sessionStorage.getItem('cmp-seen') === '1'; sessionStorage.setItem('cmp-seen', '1'); } catch (e) {}
+    /* ------------------------------------------------------------ hero intro */
 
     // Hero initial states
     var heroLines = $$('.ht-line').map(function (l) {
@@ -82,19 +80,7 @@
         gsap.set('[data-fade]', { y: 30, autoAlpha: 0 });
     }
 
-    var loader = $('#loader');
-    if (reduce || !loader) { hideLoader(); intro(); }
-    else {
-        var num = $('#loaderNum'), o = { v: 0 };
-        var dur = seen ? 0.25 : 0.8;
-        var tl = gsap.timeline();
-        tl.to(o, { v: 100, duration: dur, ease: 'power2.inOut', onUpdate: function () { num.textContent = String(Math.round(o.v)).padStart(3, '0'); } })
-          .to('.loader-inner', { y: -30, autoAlpha: 0, duration: .45, ease: 'power2.in' })
-          .to('.loader-panel', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '-=.15')
-          .add(intro, '-=.55')
-          .add(hideLoader);
-    }
-    function hideLoader() { var l = $('#loader'); if (l) l.classList.add('is-done'); }
+    intro();
 
     function intro() {
         if (reduce) return;
